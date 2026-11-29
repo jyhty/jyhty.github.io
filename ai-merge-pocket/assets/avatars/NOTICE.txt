@@ -44,37 +44,10 @@ Claude · claude.webp
 https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/assets/apprentice/claude/apprentice-claude-chibi.png
 https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/Claude-Chibi.png
 
-GPT · gpt.webp
+ChatGPT · gpt.webp
 https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/assets/apprentice/gpt/apprentice-chatgpt-chibi.png
 https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/ChatGPT-Chibi.png
 
 第 1 阶 · 豆包
 
-doubao.webp 保留此前游戏中的头像，来自 DornGames @LéoWEE 的《合成大肥鱼》公开素材。此前制作时裁去留白、缩放并转为 WebP；本次未改动。
-素材目录：https://github.com/Koloyaaa/DaFeiYu/tree/main/Assets/processed
-项目许可：https://github.com/Koloyaaa/DaFeiYu/blob/main/LICENSE
-
-下列 MIT 文本随该来源项目保留。豆包头像的官方形象及商标权利由相应权利人保留，本项目没有另行取得已核实的商业使用授权。上述八张插画的 CC 授权不包含此头像。
-
-MIT License
-
-Copyright (c) 2026 DornGames @LéoWEE
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
+doubao.webp 为本游戏原创的豆沙包角色插画，图中绘有奶油色包子脸、头顶红豆和绿色纸托。游戏将原创矢量插画渲染为 320 × 320 的透明 WebP。

@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#eeeafb">
-  <meta name="description" content="把相同的 AI 娘碰到一起，从豆包一路合成 GPT。支持鼠标、键盘和触屏的九阶合成小游戏。">
+  <meta name="description" content="从一颗豆包开始，拖动瞄准、松手投放。让相同的 AI 娘相遇，解锁角色台词与满天星。">
   <title>合成 AI 娘 · Pixel Arcade</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=atlas9-1">
-  <script src="engine.js?v=atlas9-1" defer></script>
-  <script src="renderer.js?v=atlas9-1" defer></script>
-  <script src="game.js?v=atlas9-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=voices-1">
+  <link rel="stylesheet" href="milestones.css?v=voices-1">
+  <script src="engine.js?v=voices-1" defer></script>
+  <script src="renderer.js?v=voices-1" defer></script>
+  <script src="milestones.js?v=voices-1" defer></script>
+  <script src="game.js?v=voices-1" defer></script>
 </head>
 <body>
   <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -19,7 +21,6 @@
     <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2.5-3 5m0 2v1"/></symbol>
     <symbol id="i-star" viewBox="0 0 18 18"><path fill="currentColor" stroke="none" d="M7 0h4v4h2v2h5v4h-3v2h-2v5H9v-2H7v2H3v-5H1v-2H0V6h5V4h2z"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M7 0h2v4h2v2h2v1h3v2h-3v1h-2v2H9v4H7v-4H5v-2H3V9H0V7h3V6h2V4h2z"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 18 18"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 1h10v2h4v5h-2v2h-3v2h-3v3h3v1h2v2H3v-2h2v-1h3v-3H5v-2H2V8H0V3h4zm0 4H2v2h2zm10 0v2h2V5z"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zm0 0v14"/></symbol>
     <symbol id="i-next" viewBox="0 0 18 18"><path fill="currentColor" stroke="none" d="M2 2h3v2h2v2h2v2h2v2H9v2H7v2H5v2H2zm10 0h3v14h-3z"/></symbol>
@@ -42,7 +43,7 @@
   <main>
     <div class="page-intro">
       <div class="title-wrap"><span class="glints left" aria-hidden="true"><i></i><b></b></span><h1>合成 <em>AI</em> 娘</h1><span class="glints right" aria-hidden="true"><i></i><b></b></span></div>
-      <p>投下 AI 娘，让相同的她们相遇，从豆包一路合成 GPT！</p>
+      <p>从一颗豆包开始，让相同的 AI 娘碰到一起。</p>
     </div>
     <div class="arcade-layout">
       <aside class="left-rail" aria-label="本局信息">
@@ -53,7 +54,7 @@
         </section>
         <section class="panel next-card">
           <h2 class="panel-title"><svg class="icon"><use href="#i-next"/></svg>下一位</h2>
-          <div class="next-preview"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="portrait next-portrait" id="next-portrait"><img id="next-img" alt="" src="assets/avatars/doubao.webp?v=atlas9-1"></div></div>
+          <div class="next-preview"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="portrait next-portrait" id="next-portrait"><img id="next-img" alt="" src="assets/avatars/doubao.webp?v=voices-1"></div></div>
           <div class="next-name"><strong id="next-name">豆包</strong><span class="level-tag" id="next-level">LV.01</span></div>
         </section>
         <div class="control-tips">
@@ -80,12 +81,12 @@
           <div class="panel-title"><h2><svg class="icon"><use href="#i-book"/></svg>进化图鉴</h2><span class="count" id="roster-count"></span></div>
           <div class="roster" id="roster"></div>
           <p class="roster-note">点选头像查看合成配方</p>
-          <button class="art-credit" id="credits" aria-label="查看角色美术与许可">美术 ApprenTice · 豆包另源</button>
+          <button class="art-credit" id="credits" aria-label="查看角色美术与许可">角色美术与许可</button>
         </section>
-        <button class="goal-card" id="goal"><span class="goal-copy"><small><svg class="icon"><use href="#i-spark"/></svg>最终目标</small><strong>合成 GPT</strong></span></button>
+        <a class="star-link" href="https://github.com/jyhty/jyhty.github.io" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>如果喜欢游戏的话，请给我一个 Star</a>
       </aside>
     </div>
-    <footer><span>角色资料来自 <a href="https://github.com/HABAI182/ai-girls-atlas" target="_blank" rel="noopener">AI Girls Atlas</a>。豆包头像来自<a href="https://github.com/Koloyaaa/DaFeiYu" target="_blank" rel="noopener">《合成大肥鱼》</a>。</span></footer>
+    <footer><span>图鉴插画由 ApprenTice 绘制，收录于 <a href="https://github.com/HABAI182/ai-girls-atlas" target="_blank" rel="noopener">AI Girls Atlas</a>。</span></footer>
   </main>
   <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><header><h2 id="dialog-title"></h2><button id="dialog-close" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></header><div id="dialog-body"></div><div id="dialog-actions"></div></div></dialog>
   <p id="announcement" class="sr-only" role="status"></p>

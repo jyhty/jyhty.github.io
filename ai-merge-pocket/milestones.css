@@ -1,0 +1,117 @@
+.milestone-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.milestone-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+
+.milestone-ribbon {
+  --milestone-tint: #edddff;
+  position: relative;
+  width: min(100%, 720px);
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 12px 8px 15px;
+  color: #fffdfd;
+  background: linear-gradient(90deg, transparent, #3a3048eb 15%, #362b45f5 50%, #3a3048eb 85%, transparent);
+  animation: milestone-ribbon-fade var(--milestone-duration) ease-in-out both;
+}
+
+.milestone-ribbon::before,
+.milestone-ribbon::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  left: 5%;
+  right: 5%;
+  top: 3px;
+  background: linear-gradient(90deg, transparent, var(--milestone-tint) 40%, var(--milestone-tint) 60%, transparent);
+  opacity: .65;
+}
+
+.milestone-ribbon::after { top: auto; bottom: 3px; }
+
+.milestone-avatar {
+  display: block;
+  width: clamp(43px, 9vw, 58px);
+  height: clamp(43px, 9vw, 58px);
+  border: 2px solid var(--milestone-tint);
+  border-radius: 50%;
+  background: var(--milestone-tint);
+  box-shadow: 0 0 0 2px #34283e, 0 0 0 3px #ffffff69;
+  object-fit: contain;
+}
+
+.milestone-ribbon p {
+  max-width: 100%;
+  margin: 0;
+  padding: 0 4px;
+  font: 650 clamp(13px, 3.7vw, 19px)/1.45 var(--sans, system-ui, sans-serif);
+  text-align: center;
+  text-shadow: 0 1px 2px #281932;
+  overflow-wrap: anywhere;
+}
+
+@keyframes milestone-ribbon-fade {
+  0%, 100% { opacity: 0; }
+  12%, 80% { opacity: 1; }
+}
+
+.milestone-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, transparent 25%, #2f235d26);
+  animation: milestone-sky 3.6s ease-in-out both;
+}
+
+.milestone-stars i {
+  position: absolute;
+  display: block;
+  width: var(--star-size);
+  height: var(--star-size);
+  filter: drop-shadow(0 0 1px #5c476b) drop-shadow(0 0 4px var(--star-color));
+  animation: milestone-glint 2.6s ease-in-out var(--star-delay) both;
+}
+
+.milestone-stars i::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--star-color);
+  clip-path: polygon(50% 0, 61% 37%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 37%);
+}
+
+.milestone-stars i:nth-child(3n)::before {
+  clip-path: polygon(50% 0, 59% 30%, 84% 16%, 70% 41%, 100% 50%, 69% 58%, 84% 84%, 59% 70%, 50% 100%, 41% 70%, 16% 84%, 30% 59%, 0 50%, 30% 41%, 16% 16%, 41% 30%);
+}
+
+@keyframes milestone-sky {
+  0%, 100% { opacity: 0; }
+  15%, 80% { opacity: 1; }
+}
+
+@keyframes milestone-glint {
+  0% { opacity: 0; transform: translateY(8px) scale(.35); }
+  25% { opacity: 1; transform: translateY(0) scale(1); }
+  58% { opacity: .85; transform: translateY(-3px) scale(.82); }
+  75% { opacity: 1; transform: translateY(-5px) scale(1); }
+  100% { opacity: 0; transform: translateY(-9px) scale(.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .milestone-ribbon, .milestone-stars, .milestone-stars i { animation: none; }
+  .milestone-stars i { opacity: .85; }
+}

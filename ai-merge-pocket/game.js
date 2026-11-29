@@ -12,10 +12,9 @@
     ['grok', 'Grok', '#e0e1ef', '#89869c'],
     ['gemini', 'Gemini', '#e4d9ff', '#9474b6'],
     ['claude', 'Claude', '#ffdcc8', '#ae826b'],
-    ['gpt', 'GPT', '#d3f1df', '#7da28e']
-  ].map(([id, name, tint, rim]) => ({name, tint, rim, imageUrl: 'assets/avatars/' + id + '.webp?v=atlas9-1'}));
+    ['gpt', 'ChatGPT', '#d3f1df', '#7da28e']
+  ].map(([id, name, tint, rim]) => ({id, name, tint, rim, imageUrl: 'assets/avatars/' + id + '.webp?v=voices-1'}));
   const finalLevel = characters.length - 1;
-  const finalName = characters[finalLevel].name;
 
   const $ = (id) => document.getElementById(id);
   const board = $('board');
@@ -124,8 +123,9 @@
   }
   function focusBoard() { board.focus({preventScroll:true}); }
   function startRound() {
+    GameMilestones.reset();
+    if (started) engine.reset();
     started = true;
-    engine.reset();
     renderer.reset();
     aim = engine.width / 2;
     clearMessage();
@@ -133,7 +133,7 @@
     primeAudio();
     tones([[392,0,.12],[523.25,.09,.16]]);
     focusBoard();
-    announce('游戏开始，当前和下一位都是豆包。');
+    announce('游戏开始，第一位是豆包，下一位是 ' + characters[engine.next].name + '。');
   }
   function startOrResume() {
     if (!started || engine.state === 'over') startRound();
@@ -160,11 +160,14 @@
   function onGameEvent(evt) {
     if (evt.type === 'merge') {
       renderer.addMerge(evt);
+      const character = characters[evt.level];
+      GameMilestones.show(character.id, character);
       if (evt.score > best) { best = evt.score; storage.set('best', best); }
       const note = 320 + evt.level * 48;
       tones([[note,0,.11],[note*1.5,.07,.17]]);
-      announce('合成 ' + characters[evt.level].name + '，获得 ' + evt.points + ' 分。');
+      announce('合成 ' + character.name + '，获得 ' + evt.points + ' 分。');
     } else if (evt.type === 'drop') {
+      if (evt.level === 0) GameMilestones.show('doubao', characters[0]);
       tones([[180,0,.09,.035]]);
       aim = clampAim(aim);
     } else if (evt.type === 'over') {
@@ -173,10 +176,6 @@
       openDialog('本局结束', '<p class="character-info">本局得分<strong class="result-score">' + points(evt.score) + '</strong>最高阶角色为 ' + characters[evt.highestLevel].name + '。</p>', [
         {label:'再来一局', action:startRound, primary:true}
       ]);
-    } else if (evt.type === 'win') {
-      openDialog('合成 ' + finalName + '！', '<p class="character-info">你完成了全部 ' + characters.length + ' 阶合成，可以继续挑战最高分。</p>', [{label:'继续游戏', primary:true}]);
-      $('dialog-body').prepend(portrait(finalLevel));
-      $('dialog-body').firstChild.classList.add('win-portrait');
     }
     updateInfo();
     if (['pause','resume','over','reset'].includes(evt.type)) updateOverlay();
@@ -251,15 +250,13 @@
     $('roster').append(tile);
   });
   document.querySelector('.collection .count').textContent = characters.length + ' 位';
-  $('goal').append(portrait(finalLevel));
-  $('goal').onclick = () => showCharacter(finalLevel);
   $('help-toggle').onclick = () => openDialog('玩法说明',
-    '<p>把两位相同的 AI 娘投到一起，她们会合成下一阶角色。从豆包开始，最终可以合成第 ' + characters.length + ' 阶的 ' + finalName + '。</p><ul><li>鼠标移动瞄准，点击投放。触屏按住拖动，松手投放。</li><li>键盘用左右方向键瞄准，空格投放，P 暂停或继续。</li><li>堆叠的角色连续越过警戒线 1.5 秒，本局结束。最高分保存在当前浏览器。</li></ul>');
+    '<p>瞄准后松手投放，两位相同的 AI 娘相碰就会合成下一阶，堆过警戒线 1.5 秒就结束。</p>');
   $('credits').onclick = () => openDialog('角色美术与许可',
-    '<p>GLM 至 GPT 的八张 Q 版插画由 <strong>ApprenTice</strong> 参考 <strong>ZipZipPipe</strong> 的角色设计，以 AI 辅助创作。DeepSeek 的鲸鱼娘原型由<strong>上善无形</strong>创作，女仆造型由 ZipZipPipe 设计。画作收录于 HABAI182 整理的 <a href="https://github.com/HABAI182/ai-girls-atlas" target="_blank" rel="noopener">AI Girls Atlas</a>。</p>' +
+    '<p>GLM 至 ChatGPT 的八张 Q 版插画由 <strong>ApprenTice</strong> 参考 <strong>ZipZipPipe</strong> 的角色设计，以 AI 辅助创作。DeepSeek 的鲸鱼娘原型由<strong>上善无形</strong>创作，女仆造型由 ZipZipPipe 设计。画作收录于 HABAI182 整理的 <a href="https://github.com/HABAI182/ai-girls-atlas" target="_blank" rel="noopener">AI Girls Atlas</a>。</p>' +
     '<p>本作将八张插画裁切为头像、缩放至 320 像素、添加圆形蒙版并转为 WebP。头像按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> 提供，可署名后非商业分享，改编头像也须以同一协议发布。<a href="https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/README.md" target="_blank" rel="noopener">插画作者声明</a></p>' +
-    '<p>豆包保留此前使用的头像，取自 DornGames @LéoWEE 的<a href="https://github.com/Koloyaaa/DaFeiYu" target="_blank" rel="noopener">《合成大肥鱼》</a>。它的来源和权利说明单列。</p>' +
-    '<p><a href="assets/avatars/NOTICE.txt?v=atlas9-1" target="_blank" rel="noopener">逐张原图、署名与使用说明</a> · <a href="assets/fonts/OFL.txt" target="_blank" rel="noopener">像素字体许可</a></p>');
+    '<p>豆包的头像是为这款游戏原创的豆沙包角色。</p>' +
+    '<p><a href="assets/avatars/NOTICE.txt?v=voices-1" target="_blank" rel="noopener">逐张原图、署名与使用说明</a> · <a href="assets/fonts/OFL.txt" target="_blank" rel="noopener">像素字体许可</a></p>');
   $('sound-toggle').onclick = () => {
     soundOn = !soundOn;
     storage.set('sound', soundOn ? 'on' : 'off');
