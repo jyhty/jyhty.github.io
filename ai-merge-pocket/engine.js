@@ -44,11 +44,13 @@
 
     drawLevel() {
       const roll = this.random();
+      if (this.highestLevel < 3) {
+        return roll < 0.75 ? 0 : Math.min(1, this.radii.length - 1);
+      }
       let level = 0;
-      if (roll >= 0.41) level = 1;
-      if (roll >= 0.75) level = 2;
-      // The top 8% stays with Kimi until this round's first Qwen merge.
-      if (roll >= 0.92 && this.highestLevel >= 3) level = 3;
+      if (roll >= 0.40) level = 1;
+      if (roll >= 0.70) level = 2;
+      if (roll >= 0.90) level = 3;
       return Math.min(level, this.radii.length - 1);
     }
 

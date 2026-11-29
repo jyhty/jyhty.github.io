@@ -5,6 +5,7 @@
     ['doubao', '不懂规则？点击右上角，一句话给你讲明白。'],
     ['deepseek', '准备好白米饭了嘛？'],
     ['grok', '天天看r18，很无聊吧？'],
+    ['gemini', '嗨！你终于把我点亮啦！🌠'],
     ['claude', '我们用中文聊天也没关系的~']
   ]);
   const overlay = document.createElement('div');

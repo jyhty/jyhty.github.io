@@ -25,6 +25,9 @@
     get(key) { try { return localStorage.getItem('pixel-arcade.' + key); } catch { return null; } },
     set(key, value) { try { localStorage.setItem('pixel-arcade.' + key, String(value)); } catch {} }
   };
+  const discovered = new Set(characters
+    .filter(c => storage.get('discovered.' + c.id) === '1')
+    .map(c => c.id));
   let best = Math.max(0, Number.parseInt(storage.get('best'), 10) || 0);
   let soundOn = storage.get('sound') !== 'off';
   let audio;
@@ -51,6 +54,8 @@
     const c = characters[level];
     const wrapper = document.createElement('span');
     wrapper.className = 'portrait';
+    wrapper.dataset.character = c.id;
+    wrapper.classList.toggle('undiscovered', !discovered.has(c.id));
     wrapper.style.setProperty('--tint', c.tint);
     wrapper.style.setProperty('--rim', c.rim);
     setPortraitSize(wrapper, level);
@@ -59,6 +64,29 @@
     image.src = c.imageUrl;
     wrapper.append(image);
     return wrapper;
+  }
+
+  function updateCollection() {
+    for (const el of document.querySelectorAll('.portrait[data-character]')) {
+      el.classList.toggle('undiscovered', !discovered.has(el.dataset.character));
+    }
+    characters.forEach((c, i) => {
+      const tile = $('roster').children[i];
+      const status = discovered.has(c.id) ? '已点亮' : '未点亮';
+      tile.setAttribute('aria-label', levelTag(i) + ' ' + c.name + '，' + status + '，查看合成配方');
+    });
+    const count = $('roster-count');
+    count.textContent = discovered.size + '/' + characters.length;
+    count.title = '图鉴已点亮 ' + count.textContent;
+    count.setAttribute('aria-label', count.title);
+  }
+
+  function discover(level) {
+    const id = characters[level].id;
+    if (discovered.has(id)) return;
+    discovered.add(id);
+    storage.set('discovered.' + id, '1');
+    updateCollection();
   }
 
   function updateInfo() {
@@ -158,6 +186,7 @@
     focusBoard();
   }
   function onGameEvent(evt) {
+    if (evt.type === 'drop' || evt.type === 'merge') discover(evt.level);
     if (evt.type === 'merge') {
       renderer.addMerge(evt);
       const character = characters[evt.level];
@@ -234,7 +263,7 @@
     detail.append(row,p);
     if (c.id === 'qwen') {
       const unlock = document.createElement('p');
-      unlock.textContent = '本局首次合出 Qwen 后，新抽取的角色有 8% 概率是 Qwen。';
+      unlock.textContent = '本局首次合出 Qwen 后，新抽取的角色有 10% 概率是 Qwen。';
       detail.append(unlock);
     }
     if (index === finalLevel) {
@@ -247,14 +276,13 @@
   characters.forEach((c, i) => {
     const tile = document.createElement('button');
     tile.className = 'roster-item';
-    tile.setAttribute('aria-label', levelTag(i) + ' ' + c.name + ' 合成配方');
     const name = document.createElement('strong');
     name.textContent = c.name;
     tile.append(portrait(i),name);
     tile.onclick = () => showCharacter(i);
     $('roster').append(tile);
   });
-  document.querySelector('.collection .count').textContent = characters.length + ' 位';
+  updateCollection();
   $('help-toggle').onclick = () => openDialog('玩法说明',
     '<p>瞄准后松手投放，两位相同的 AI 娘相碰就会合成下一阶，堆过警戒线 1.5 秒就结束。</p>');
   $('credits').onclick = () => openDialog('角色美术与许可',
@@ -347,6 +375,14 @@
   });
   window.addEventListener('storage', e => {
     if (e.key === 'pixel-arcade.best') { best = Math.max(best, Number.parseInt(e.newValue,10) || 0); updateInfo(); }
+    if (e.key === null || e.key.startsWith('pixel-arcade.discovered.')) {
+      // Separate entries let two tabs discover different characters concurrently.
+      for (const c of characters) {
+        if (storage.get('discovered.' + c.id) === '1') discovered.add(c.id);
+        else discovered.delete(c.id);
+      }
+      updateCollection();
+    }
   });
   function frame(now) {
     const dt = lastFrame ? Math.min(0.12, (now-lastFrame)/1000) : 0;

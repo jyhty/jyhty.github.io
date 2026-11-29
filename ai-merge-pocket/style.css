@@ -102,6 +102,7 @@ kbd{font:inherit;font-size:12px;background:#fdfaff;border:1px solid #b9afc9;bord
 .roster-item:hover,.roster-item:focus-visible{background:#f1eaf9}
 .roster-item .portrait{width:min(100%,calc(var(--roster-small) + var(--roster-growth) * var(--size-progress,0)));transition:transform .15s ease}
 .roster-item:hover .portrait{transform:translateY(-2px)}
+.portrait.undiscovered{filter:grayscale(1) contrast(.74);opacity:.72}
 .roster-item strong{font:600 12px/1.25 var(--sans);white-space:nowrap}
 .roster-note{margin:8px 12px 0;padding:9px 0 10px;color:#776b81;font-size:12px;text-align:center;border-top:1px dashed #d1c6dc}
 .art-credit{display:block;width:100%;border:0;background:#f6f1fa;padding:8px;color:#604875;font:600 12px/1.5 var(--sans);text-underline-offset:3px;text-decoration:underline}
