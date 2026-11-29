@@ -6,7 +6,7 @@
   const DROP_DELAY = 0.43;
   const DANGER_HOLD = 1.5;
   const SOLVER_PASSES = 5;
-  const DEFAULT_RADII = [30, 36, 42, 49, 56, 64, 72, 81, 90, 99, 109];
+  const DEFAULT_RADII = [30, 38, 47, 57, 68, 78, 88, 99, 109];
   const clamp = (value, low, high) => Math.max(low, Math.min(value, high));
 
   class MergeEngine {

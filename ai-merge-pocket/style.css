@@ -104,15 +104,17 @@ kbd{font:inherit;font-size:12px;background:#fdfaff;border:1px solid #b9afc9;bord
 .roster-item:hover .portrait{transform:translateY(-2px)}
 .roster-item strong{font:600 12px/1.25 var(--sans);white-space:nowrap}
 .roster-note{margin:8px 12px 0;padding:9px 0 10px;color:#776b81;font-size:12px;text-align:center;border-top:1px dashed #d1c6dc}
+.art-credit{display:block;width:100%;border:0;background:#f6f1fa;padding:8px;color:#604875;font:600 12px/1.5 var(--sans);text-underline-offset:3px;text-decoration:underline}
+.art-credit:hover{background:#ece3f7}
 .goal-card{border:2px solid #51405b;border-radius:9px;background:#ffedb6;box-shadow:3px 4px 0 #b4a39d;display:flex;align-items:center;justify-content:space-between;min-height:82px;text-align:left;padding:12px 14px;gap:5px}
 .goal-card:hover{background:#fff1c6}
 .goal-copy{display:grid;gap:5px}
 .goal-copy small{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:650;color:#80633b}
 .goal-copy small .icon{width:12px;height:12px}
 .goal-copy strong{font:400 23px/1.1 var(--pixel);color:#514050}
-.goal-card img{width:74px;height:49px;object-fit:contain;image-rendering:pixelated}
-footer{display:flex;justify-content:center;margin:19px 0 12px}
-footer button{font-size:12px;color:#786984;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.goal-card .portrait{width:49px;flex:none}
+footer{display:flex;justify-content:center;margin:19px 0 12px;padding-inline:12px;text-align:center;color:#6d5e79;font-size:12px}
+footer a{color:inherit;text-underline-offset:3px}
 dialog{width:min(420px,calc(100% - 32px));padding:0;border:2px solid var(--edge);border-radius:12px;box-shadow:5px 6px 0 #50415970;background:#fffcff;color:var(--ink);overflow:auto;max-height:86svh}
 dialog::backdrop{background:#34273e62}
 .dialog-shell>header{display:flex;align-items:center;justify-content:space-between;background:#e5d9f7;border-bottom:2px solid var(--edge);padding:11px 17px}
@@ -133,7 +135,7 @@ dialog::backdrop{background:#34273e62}
 .result-score{display:block;font:400 42px/1.2 var(--pixel);color:#65498d;margin:6px 0}
 .win-portrait{display:grid;width:90px;margin:0 auto 12px}
 @media(min-width:1470px){.arcade-layout{grid-template-columns:235px var(--machine) 275px;gap:29px}.roster{gap:13px 0}}
-@media(max-width:1050px) and (min-width:781px){.arcade-layout{--roster-small:48px;--roster-growth:12px;grid-template-columns:minmax(145px,186px) minmax(340px,430px) minmax(185px,224px);gap:14px;padding:0 16px}.roster{padding-inline:4px}.panel-title{padding-inline:12px}.control-tips{font-size:12px;margin-inline:0}.goal-card{padding:10px}.goal-card img{width:58px}.score-body{padding-inline:12px}}
+@media(max-width:1050px) and (min-width:781px){.arcade-layout{--roster-small:48px;--roster-growth:12px;grid-template-columns:minmax(145px,186px) minmax(340px,430px) minmax(185px,224px);gap:14px;padding:0 16px}.roster{padding-inline:4px}.panel-title{padding-inline:12px}.control-tips{font-size:12px;margin-inline:0}.goal-card{padding:10px}.goal-card .portrait{width:45px}.score-body{padding-inline:12px}}
 @media(max-width:780px){
  .site-header{height:calc(51px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}.header-inner{padding:0 max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px))}.brand{font-size:18px;gap:6px;white-space:nowrap}.brand-pad{width:26px;height:23px}
  .nav-button{min-width:44px;min-height:44px;font-size:12px;padding:4px 7px;gap:4px;white-space:nowrap}nav{gap:5px}
@@ -151,7 +153,7 @@ dialog::backdrop{background:#34273e62}
  .start-word{font-size:clamp(39px,11vw,60px);margin-bottom:14px}.start-btn{font-size:20px}
  .right-rail{gap:11px;margin-top:3px}.collection .panel-title{height:36px;font-size:19px}
  .roster{grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:11px 0;padding:12px 6px 0}.roster-item strong{font-size:12px}.roster-note{padding-block:6px;margin-top:6px}
- .goal-card{min-height:64px;padding:7px 14px}.goal-card img{width:66px;height:44px}.goal-copy{gap:3px}.goal-copy strong{font-size:20px}
+ .goal-card{min-height:64px;padding:7px 14px}.goal-card .portrait{width:44px}.goal-copy{gap:3px}.goal-copy strong{font-size:20px}
  .recipe{gap:6px}footer{margin:12px 0;padding-bottom:env(safe-area-inset-bottom,0px)}
 }
 @media(max-width:370px){.brand{font-size:16px}.score-body{column-gap:2px;padding-inline:5px}.best-row{padding-left:4px}.next-card{gap:4px}.next-name strong{font-size:12px}}
@@ -234,7 +236,7 @@ dialog::backdrop{background:#34273e62}
  .bezel{width:min(100%,calc(var(--machine-width) - 20px));margin-inline:auto;padding:3px}.console-bottom{height:48px;padding:0;gap:3px}.action-button span{display:none}.action-button{justify-content:center}
  .option-buttons{gap:3px}.dpad{width:90px;flex-shrink:0}
  .roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 0;padding:7px 3px 0}.roster-item strong{font-size:11px}.roster-note{margin:4px;padding:4px 0}
- .goal-card{min-height:49px}.goal-card img{width:44px;height:34px}.goal-copy strong{font-size:17px}
+ .goal-card{min-height:49px}.goal-card .portrait{width:36px}.goal-copy strong{font-size:17px}
  .start-word{font-size:31px;margin-bottom:7px}.start-btn{font-size:17px;padding:5px 9px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

@@ -5,17 +5,17 @@
 
   const characters = [
     ['doubao', '豆包', '#ffe4c8', '#a97858'],
-    ['mistral', 'Mistral', '#ffe6ab', '#be8457'],
-    ['gemini', 'Gemini', '#e4d9ff', '#9474b6'],
-    ['musespark', 'MuseSpark', '#f5d4ea', '#ac789f'],
     ['glm', 'GLM', '#ccedeb', '#729d9b'],
-    ['qwen', 'Qwen', '#dcd4fb', '#8c7cab'],
     ['kimi', 'Kimi', '#d6e5ff', '#788da9'],
+    ['qwen', 'Qwen', '#dcd4fb', '#8c7cab'],
+    ['deepseek', 'DeepSeek', '#cfe7ff', '#7397ba'],
     ['grok', 'Grok', '#e0e1ef', '#89869c'],
+    ['gemini', 'Gemini', '#e4d9ff', '#9474b6'],
     ['claude', 'Claude', '#ffdcc8', '#ae826b'],
-    ['gpt', 'ChatGPT', '#d3f1df', '#7da28e'],
-    ['deepseek', 'DeepSeek', '#cfe7ff', '#7397ba']
-  ].map(([id, name, tint, rim]) => ({id, name, tint, rim}));
+    ['gpt', 'GPT', '#d3f1df', '#7da28e']
+  ].map(([id, name, tint, rim]) => ({name, tint, rim, imageUrl: 'assets/avatars/' + id + '.webp?v=atlas9-1'}));
+  const finalLevel = characters.length - 1;
+  const finalName = characters[finalLevel].name;
 
   const $ = (id) => document.getElementById(id);
   const board = $('board');
@@ -57,7 +57,7 @@
     setPortraitSize(wrapper, level);
     const image = new Image();
     image.alt = '';
-    image.src = 'assets/avatars/' + c.id + '.webp';
+    image.src = c.imageUrl;
     wrapper.append(image);
     return wrapper;
   }
@@ -68,7 +68,7 @@
     const next = characters[engine.next];
     $('next-name').textContent = next.name;
     $('next-level').textContent = levelTag(engine.next);
-    $('next-img').src = 'assets/avatars/' + next.id + '.webp';
+    $('next-img').src = next.imageUrl;
     $('next-portrait').style.setProperty('--tint', next.tint);
     $('next-portrait').style.setProperty('--rim', next.rim);
     setPortraitSize($('next-portrait'), engine.next);
@@ -174,8 +174,8 @@
         {label:'再来一局', action:startRound, primary:true}
       ]);
     } else if (evt.type === 'win') {
-      openDialog('合成大肥鱼！', '<p class="character-info">你集齐了全部 11 阶 AI 娘。大肥鱼已加入棋盘，可以继续挑战最高分。</p>', [{label:'继续游戏', primary:true}]);
-      $('dialog-body').prepend(portrait(10));
+      openDialog('合成 ' + finalName + '！', '<p class="character-info">你完成了全部 ' + characters.length + ' 阶合成，可以继续挑战最高分。</p>', [{label:'继续游戏', primary:true}]);
+      $('dialog-body').prepend(portrait(finalLevel));
       $('dialog-body').firstChild.classList.add('win-portrait');
     }
     updateInfo();
@@ -230,15 +230,15 @@
     const level = document.createElement('span');
     level.className = 'lv';
     level.textContent = levelTag(index);
-    const description = index ? '两位 ' + characters[index - 1].name + ' 相碰，合成 ' + c.name + '。' : '豆包是起始角色。两位豆包相碰，就会合成 Mistral。';
+    const description = index ? '两位 ' + characters[index - 1].name + ' 相碰，合成 ' + c.name + '。' : '豆包是起始角色。两位豆包相碰，就会合成 ' + characters[1].name + '。';
     p.append(level,description);
     detail.append(row,p);
-    if (index === characters.length - 1) {
+    if (index === finalLevel) {
       const line = document.createElement('p');
-      line.textContent = '这就是大肥鱼，也是进化图鉴的最后一位。';
+      line.textContent = '这是图鉴的最后一阶，合成后可以继续游戏。';
       detail.append(line);
     }
-    openDialog(c.name + (index === 10 ? ' · 大肥鱼' : ''), detail, [{label:'返回游戏',primary:true}]);
+    openDialog(c.name, detail, [{label:'返回游戏',primary:true}]);
   }
   characters.forEach((c, i) => {
     const tile = document.createElement('button');
@@ -250,11 +250,16 @@
     tile.onclick = () => showCharacter(i);
     $('roster').append(tile);
   });
-  $('goal').onclick = () => showCharacter(characters.length - 1);
+  document.querySelector('.collection .count').textContent = characters.length + ' 位';
+  $('goal').append(portrait(finalLevel));
+  $('goal').onclick = () => showCharacter(finalLevel);
   $('help-toggle').onclick = () => openDialog('玩法说明',
-    '<p>把两位相同的 AI 娘投到一起，她们会合成下一阶角色。由豆包开始，最终可以合成第 11 阶的 DeepSeek 大肥鱼。</p><ul><li>鼠标移动瞄准，点击投放。触屏按住拖动，松手投放。</li><li>键盘用左右方向键瞄准，空格投放，P 暂停或继续。</li><li>堆叠的角色连续越过警戒线 1.5 秒，本局结束。最高分保存在当前浏览器。</li></ul>');
-  $('credits').onclick = () => openDialog('素材鸣谢',
-    '<p>AI 娘头像取自 DornGames @LéoWEE 的《合成大肥鱼》，该项目注明角色形象参考了 ZipZipPipe 等创作者的作品。</p><p>「大肥鱼」对应 DeepSeek，蓝紫猫娘对应 Gemini。掌机场景、音效和物理引擎为本作制作。</p><p><a href="https://github.com/Koloyaaa/DaFeiYu" target="_blank" rel="noopener">头像项目</a> · <a href="assets/avatars/NOTICE.txt" target="_blank" rel="noopener">素材署名与许可</a> · <a href="assets/fonts/OFL.txt" target="_blank" rel="noopener">像素字体许可</a></p>');
+    '<p>把两位相同的 AI 娘投到一起，她们会合成下一阶角色。从豆包开始，最终可以合成第 ' + characters.length + ' 阶的 ' + finalName + '。</p><ul><li>鼠标移动瞄准，点击投放。触屏按住拖动，松手投放。</li><li>键盘用左右方向键瞄准，空格投放，P 暂停或继续。</li><li>堆叠的角色连续越过警戒线 1.5 秒，本局结束。最高分保存在当前浏览器。</li></ul>');
+  $('credits').onclick = () => openDialog('角色美术与许可',
+    '<p>GLM 至 GPT 的八张 Q 版插画由 <strong>ApprenTice</strong> 参考 <strong>ZipZipPipe</strong> 的角色设计，以 AI 辅助创作。DeepSeek 的鲸鱼娘原型由<strong>上善无形</strong>创作，女仆造型由 ZipZipPipe 设计。画作收录于 HABAI182 整理的 <a href="https://github.com/HABAI182/ai-girls-atlas" target="_blank" rel="noopener">AI Girls Atlas</a>。</p>' +
+    '<p>本作将八张插画裁切为头像、缩放至 320 像素、添加圆形蒙版并转为 WebP。头像按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> 提供，可署名后非商业分享，改编头像也须以同一协议发布。<a href="https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/README.md" target="_blank" rel="noopener">插画作者声明</a></p>' +
+    '<p>豆包保留此前使用的头像，取自 DornGames @LéoWEE 的<a href="https://github.com/Koloyaaa/DaFeiYu" target="_blank" rel="noopener">《合成大肥鱼》</a>。它的来源和权利说明单列。</p>' +
+    '<p><a href="assets/avatars/NOTICE.txt?v=atlas9-1" target="_blank" rel="noopener">逐张原图、署名与使用说明</a> · <a href="assets/fonts/OFL.txt" target="_blank" rel="noopener">像素字体许可</a></p>');
   $('sound-toggle').onclick = () => {
     soundOn = !soundOn;
     storage.set('sound', soundOn ? 'on' : 'off');

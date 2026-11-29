@@ -84,7 +84,8 @@
   }
 
   function samplePile({width, height, radii}) {
-    const base = [[9, -0.07], [3, 0.11], [10, 0.06]];
+    const lastLevel = radii.length - 1;
+    const base = [[lastLevel - 1, -0.07], [2, 0.11], [lastLevel, 0.06]];
     const balls = [];
     for (const [level, tilt] of base) {
       const r = radii[level];
@@ -98,14 +99,15 @@
 
     // Two smaller pieces lean against the side walls. The centre piece
     // bridges the large pair, leaving the start button clear.
-    for (const [support, level, tilt] of [[balls[0], 2, -0.15], [last, 1, 0.14]]) {
+    for (const [support, level, tilt] of [[balls[0], 1, -0.15], [last, 0, 0.14]]) {
       const r = radii[level];
       const x = support === last ? width - r : r;
       const y = support.y - Math.sqrt((support.r + r) ** 2 - (x - support.x) ** 2);
       balls.push({x, y, r, level, tilt});
     }
-    const r = radii[5];
-    balls.push({...restingAbove(balls[0], last, r), r, level: 5, tilt: -0.11});
+    const middleLevel = Math.floor(lastLevel / 2);
+    const r = radii[middleLevel];
+    balls.push({...restingAbove(balls[0], last, r), r, level: middleLevel, tilt: -0.11});
     return balls;
   }
 
@@ -119,7 +121,7 @@
       this.images = characters.map((character, level) => {
         const image = new Image();
         image.onload = () => { this.stamps[level] = undefined; };
-        image.src = 'assets/avatars/' + character.id + '.webp';
+        image.src = character.imageUrl;
         return image;
       });
       this.samples = samplePile(engine);

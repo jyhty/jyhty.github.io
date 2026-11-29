@@ -1,10 +1,60 @@
-游戏头像来自 Koloyaaa / DornGames @LéoWEE 的《合成大肥鱼》，原始 WebP 位于 Assets/processed。
-https://github.com/Koloyaaa/DaFeiYu/tree/main/Assets/processed
+合成 AI 娘 · 头像署名与使用说明
 
-原项目标注形象参考 ZipZipPipe 等人的绘制成果。DeepSeek 鲸鱼娘的社区设计署名为上善无形、ZipZipPipe。本站进行了透明留白裁整、缩放及 WebP 重编码。
-https://github.com/SelinLee/ai-moe-atlas
+第 2 至 9 阶 · ApprenTice Q 版
 
-以下为上游项目所附许可证。
+插画作者：ApprenTice（AI 辅助派生插画）。
+参考角色设计：ZipZipPipe。DeepSeek 鲸鱼娘原型由上善无形创作，女仆造型由 ZipZipPipe 二次设计。
+作品整理：HABAI182 / AI Girls Atlas。文件供应方：Apprentice-Geo/AI-Fanworks。
+本作改动：从每张完整插画中单独取景，裁切、缩放至 320 × 320，添加透明圆形蒙版，转为 WebP。
+这八张游戏头像作为改编图片，依「署名—非商业性使用—相同方式共享 4.0 国际」提供。分享时保留作者署名、来源、改动说明和许可链接；再改编并分享图片时沿用该许可。第三方参考作品及品牌标识仍保留各自权利。
+
+许可：https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
+法律文本：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+插画作者的目录声明：https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/README.md
+ZipZipPipe 原作：https://www.bilibili.com/video/BV1tE9XBbErS/
+图鉴逐文件记录：https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/THIRD_PARTY_NOTICES.md
+
+逐张来源（图鉴文件 / 插画作者的原文件）
+
+GLM · glm.webp
+https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/assets/apprentice/glm/apprentice-glm-chibi.png
+https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/GLM-Chibi.png
+
+Kimi · kimi.webp
+https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/assets/apprentice/kimi/apprentice-kimi-chibi.png
+https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/Kimi-Chibi.png
+
+Qwen · qwen.webp
+https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/assets/apprentice/qwen/apprentice-qwen-chibi.png
+https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/Qwen-Chibi.png
+
+DeepSeek · deepseek.webp
+https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/assets/apprentice/deepseek/apprentice-deepseek-chibi.png
+https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/DeepSeek-Chibi.png
+
+Grok · grok.webp
+https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/assets/apprentice/grok/apprentice-grok-chibi.png
+https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/Grok-Chibi.png
+
+Gemini · gemini.webp
+https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/assets/apprentice/gemini/apprentice-gemini-chibi.png
+https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/Gemini-Chibi.png
+
+Claude · claude.webp
+https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/assets/apprentice/claude/apprentice-claude-chibi.png
+https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/Claude-Chibi.png
+
+GPT · gpt.webp
+https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/assets/apprentice/gpt/apprentice-chatgpt-chibi.png
+https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/ChatGPT-Chibi.png
+
+第 1 阶 · 豆包
+
+doubao.webp 保留此前游戏中的头像，来自 DornGames @LéoWEE 的《合成大肥鱼》公开素材。此前制作时裁去留白、缩放并转为 WebP；本次未改动。
+素材目录：https://github.com/Koloyaaa/DaFeiYu/tree/main/Assets/processed
+项目许可：https://github.com/Koloyaaa/DaFeiYu/blob/main/LICENSE
+
+下列 MIT 文本随该来源项目保留。豆包头像的官方形象及商标权利由相应权利人保留，本项目没有另行取得已核实的商业使用授权。上述八张插画的 CC 授权不包含此头像。
 
 MIT License
 
