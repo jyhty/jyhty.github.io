@@ -50,8 +50,29 @@ https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00
 
 第 1 阶 · 豆包
 
-doubao.webp 取自 lshhhhhhh 设计并使用 AI 绘制的校园 OP 版豆包，同人立绘由 HABAI182 收录于 AI Girls Atlas。游戏从全身图裁出头部与领结，缩放至 320 × 320，添加圆形透明蒙版并转为 WebP。原图及本游戏的头像均按 CC BY-NC 4.0 供非商业使用。
-图鉴原图：https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/assets/school-op/doubao/school-op-doubao.png
-作者原图：https://github.com/lshhhhhhh/ai-school-op/blob/379e83eebe0f5c34eefa81ca4ef8203c1c54ae64/cast/designs/doubao.png
-作者许可声明：https://github.com/lshhhhhhh/ai-school-op/blob/379e83eebe0f5c34eefa81ca4ef8203c1c54ae64/README.md#版权与许可
-许可：https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans
+doubao.webp 沿用本游戏首版头像。首版使用 DornGames @LéoWEE《合成大肥鱼》素材目录中的「豆包.webp」，裁整透明留白、缩放为 320 × 320 并重新编码。
+素材目录：https://github.com/Koloyaaa/DaFeiYu/tree/main/Assets/processed
+上游项目许可：https://github.com/Koloyaaa/DaFeiYu/blob/main/LICENSE
+
+MIT License
+
+Copyright (c) 2026 DornGames @LéoWEE
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+

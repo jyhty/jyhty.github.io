@@ -109,8 +109,7 @@ kbd{font:inherit;font-size:12px;background:#fdfaff;border:1px solid #b9afc9;bord
 
 .star-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1.5px solid #ab8e54;border-radius:7px;padding:6px 8px;background:#fff2c9;color:#634a26;text-align:center;text-decoration:none;font:650 13px/1.5 var(--sans)}
 .star-link .icon{width:17px;height:17px;flex:none;color:#94701f}.star-link:hover,.star-link:focus-visible{background:#ffe7a3;text-decoration:underline;text-underline-offset:3px}
-footer{display:flex;justify-content:center;margin:19px 0 12px;padding-inline:12px;text-align:center;color:#6d5e79;font-size:12px}
-footer a{color:inherit;text-underline-offset:3px}
+main{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 dialog{width:min(420px,calc(100% - 32px));padding:0;border:2px solid var(--edge);border-radius:12px;box-shadow:5px 6px 0 #50415970;background:#fffcff;color:var(--ink);overflow:auto;max-height:86svh}
 dialog::backdrop{background:#34273e62}
 .dialog-shell>header{display:flex;align-items:center;justify-content:space-between;background:#e5d9f7;border-bottom:2px solid var(--edge);padding:11px 17px}
@@ -149,7 +148,7 @@ dialog::backdrop{background:#34273e62}
  .right-rail{gap:11px;margin-top:3px}.collection .panel-title{height:36px;font-size:19px}
  .roster{grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:11px 0;padding:12px 6px 0}.roster-item strong{font-size:12px}.roster-note{padding-block:6px;margin-top:6px}
 
- .recipe{gap:6px}footer{margin:12px 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+ .recipe{gap:6px}
 }
 @media(max-width:370px){.brand{font-size:16px}.score-body{column-gap:2px;padding-inline:5px}.best-row{padding-left:4px}.next-card{gap:4px}.next-name strong{font-size:12px}}
 
@@ -188,7 +187,7 @@ dialog::backdrop{background:#34273e62}
 @media(max-width:350px) and (max-height:520px){.action-button span{display:none}}
 
 /* Deed's lower-right links remain fixed while the game scrolls beneath them. */
-.deed-hosted footer{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+.deed-hosted main{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 @media(max-width:780px) and (max-height:750px) and (orientation:portrait){
  .deed-hosted .console{
    --occupied:calc(273px + env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));

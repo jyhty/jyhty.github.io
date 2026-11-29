@@ -13,7 +13,7 @@
     ['gemini', 'Gemini', '#e4d9ff', '#9474b6'],
     ['claude', 'Claude', '#ffdcc8', '#ae826b'],
     ['gpt', 'ChatGPT', '#d3f1df', '#7da28e']
-  ].map(([id, name, tint, rim]) => ({id, name, tint, rim, imageUrl: 'assets/avatars/' + id + '.webp?v=campus-1'}));
+  ].map(([id, name, tint, rim]) => ({id, name, tint, rim, imageUrl: 'assets/avatars/' + id + '.webp?v=classic-1'}));
   const finalLevel = characters.length - 1;
 
   const $ = (id) => document.getElementById(id);
@@ -229,7 +229,7 @@
     const level = document.createElement('span');
     level.className = 'lv';
     level.textContent = levelTag(index);
-    const description = index ? '两位 ' + characters[index - 1].name + ' 相碰，合成 ' + c.name + '。' : '每局前两颗都是豆包。两位豆包相碰，就会合成 ' + characters[1].name + '。';
+    const description = index ? '两位 ' + characters[index - 1].name + ' 相碰，合成 ' + c.name + '。' : '每局前两颗都是豆包，相碰就会合成 ' + characters[1].name + '。';
     p.append(level,description);
     detail.append(row,p);
     if (c.id === 'qwen') {
@@ -260,8 +260,7 @@
   $('credits').onclick = () => openDialog('角色美术与许可',
     '<p>GLM 至 ChatGPT 的八张 Q 版插画由 <strong>ApprenTice</strong> 参考 <strong>ZipZipPipe</strong> 的角色设计，以 AI 辅助创作。DeepSeek 的鲸鱼娘原型由<strong>上善无形</strong>创作，女仆造型由 ZipZipPipe 设计。画作收录于 HABAI182 整理的 <a href="https://github.com/HABAI182/ai-girls-atlas" target="_blank" rel="noopener">AI Girls Atlas</a>。</p>' +
     '<p>本作将八张插画裁切为头像、缩放至 320 像素、添加圆形蒙版并转为 WebP。头像按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> 提供，可署名后非商业分享，改编头像也须以同一协议发布。<a href="https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00f77ed96748e/ApprenTice/AI-Girls-and-Chibis/README.md" target="_blank" rel="noopener">插画作者声明</a></p>' +
-    '<p>豆包选用 <strong>lshhhhhhh</strong> 以 AI 辅助设计的<a href="https://github.com/lshhhhhhh/ai-school-op/blob/379e83eebe0f5c34eefa81ca4ef8203c1c54ae64/cast/designs/doubao.png" target="_blank" rel="noopener">校园 OP 版角色立绘</a>。游戏截取面部、缩放并加上圆形蒙版，转为 WebP。该图适用<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans" target="_blank" rel="noopener">署名—非商业性使用 4.0</a>。</p>' +
-    '<p><a href="assets/avatars/NOTICE.txt?v=campus-1" target="_blank" rel="noopener">逐张原图、署名与使用说明</a> · <a href="assets/fonts/OFL.txt" target="_blank" rel="noopener">像素字体许可</a></p>');
+    '<p><a href="assets/avatars/NOTICE.txt?v=classic-1" target="_blank" rel="noopener">逐张原图、署名与使用说明</a> · <a href="assets/fonts/OFL.txt" target="_blank" rel="noopener">像素字体许可</a></p>');
   $('sound-toggle').onclick = () => {
     soundOn = !soundOn;
     storage.set('sound', soundOn ? 'on' : 'off');
