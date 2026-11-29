@@ -29,7 +29,7 @@
       this.cooldown = 0;
       this.danger = 0;
       this.current = 0;
-      this.next = this.drawLevel();
+      this.next = 0;
       this.combo = 0;
       this.time = 0;
       this.lastMergeTime = -Infinity;
@@ -47,7 +47,8 @@
       let level = 0;
       if (roll >= 0.41) level = 1;
       if (roll >= 0.75) level = 2;
-      if (roll >= 0.92) level = 3;
+      // The top 8% stays with Kimi until this round's first Qwen merge.
+      if (roll >= 0.92 && this.highestLevel >= 3) level = 3;
       return Math.min(level, this.radii.length - 1);
     }
 

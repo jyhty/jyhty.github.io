@@ -50,4 +50,8 @@ https://github.com/Apprentice-Geo/AI-Fanworks/blob/ee1f5176710f3bcfd60ee5cb0af00
 
 第 1 阶 · 豆包
 
-doubao.webp 为本游戏原创的豆沙包角色插画，图中绘有奶油色包子脸、头顶红豆和绿色纸托。游戏将原创矢量插画渲染为 320 × 320 的透明 WebP。
+doubao.webp 取自 lshhhhhhh 设计并使用 AI 绘制的校园 OP 版豆包，同人立绘由 HABAI182 收录于 AI Girls Atlas。游戏从全身图裁出头部与领结，缩放至 320 × 320，添加圆形透明蒙版并转为 WebP。原图及本游戏的头像均按 CC BY-NC 4.0 供非商业使用。
+图鉴原图：https://github.com/HABAI182/ai-girls-atlas/blob/702e9ed1459220f3b712039586649548bd64654f/assets/school-op/doubao/school-op-doubao.png
+作者原图：https://github.com/lshhhhhhh/ai-school-op/blob/379e83eebe0f5c34eefa81ca4ef8203c1c54ae64/cast/designs/doubao.png
+作者许可声明：https://github.com/lshhhhhhh/ai-school-op/blob/379e83eebe0f5c34eefa81ca4ef8203c1c54ae64/README.md#版权与许可
+许可：https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans
